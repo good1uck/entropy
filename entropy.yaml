@@ -1,0 +1,44 @@
+version: "1.0"
+project: "fintech-dashboard-alpha"
+
+# Define the environments to test against
+targets:
+  staging:
+    base_url: "https://staging.finance.app"
+    auth:
+      strategy: "bearer"
+      token_env: "STAGING_API_KEY"
+
+# Define the "Shadow Agents" - specific personas with distinct goals
+agents:
+  - id: "chaos-user"
+    model: "gpt-4o"
+    personality: "impatient"
+    goals: ["click rapidly", "submit malformed data"]
+  
+  - id: "auditor"
+    model: "claude-3-5-sonnet"
+    personality: "meticulous"
+    goals: ["verify all legal disclaimers", "check accessibility"]
+
+# The actual test scenarios
+scenarios:
+  - id: "onboarding-flow"
+    description: "New user registration flow"
+    path: "/register"
+    agents: ["auditor"]
+    steps:
+      - "Fill out the email field with a random valid email"
+      - "Set a strong password"
+      - "Submit the form"
+      - "Ensure the 'Check your email' toast appears"
+
+  - id: "transaction-stress"
+    description: "Attempt to break the transfer modal"
+    path: "/dashboard/transfer"
+    agents: ["chaos-user"]
+    count: 5 # Run this 5 times in parallel
+    steps:
+      - "Open transfer modal"
+      - "Input negative numbers"
+      - "Try to submit without selecting a recipient"
