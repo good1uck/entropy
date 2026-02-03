@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Entropy Test Target</title>
+    <style>
+        body { font-family: sans-serif; padding: 50px; }
+        .container { max-width: 400px; margin: 0 auto; border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #success-msg { display: none; color: green; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Newsletter Signup</h2>
+        <p>Join our exclusive waitlist.</p>
+        <input type="email" id="email-input" placeholder="Enter your email" />
+        <button id="submit-btn" onclick="document.getElementById('success-msg').style.display='block'">Subscribe</button>
+        <div id="success-msg">Thanks! You are subscribed.</div>
+    </div>
+</body>
+</html>
